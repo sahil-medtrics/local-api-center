@@ -8,7 +8,7 @@
 claude /login
 
 # 2) Install the bridge globally via pipx.
-pipx install "git+https://github.com/medtrics/local-api-center.git#subdirectory=local-api-center"
+pipx install "git+https://github.com/sahil-medtrics/local-api-center.git"
 
 # 3) Verify everything works.
 local-api-center doctor
