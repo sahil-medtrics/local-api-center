@@ -1,0 +1,41 @@
+[tool.poetry]
+name = "local-api-center"
+version = "0.1.0"
+description = "Anthropic-shaped local bridge that routes to a Claude Code Max subscription via the Claude Agent SDK"
+authors = ["Sahil <sahil@medtricslab.com>"]
+readme = "README.md"
+license = "MIT"
+packages = [{include = "local_api_center"}]
+# Forked from RichardAtCT/claude-code-openai-wrapper (MIT) — see PRIOR_ART.md.
+# Tested against Claude Code CLI: 2.1.122
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.32.0"}
+pydantic = "^2.10.0"
+python-dotenv = "^1.0.1"
+httpx = "^0.27.2"
+sse-starlette = "^2.1.3"
+claude-agent-sdk = "^0.1.18"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.0.0"
+pytest = "^8.0.0"
+pytest-asyncio = "^0.23.0"
+requests = "^2.32.0"
+pytest-cov = "^7.0.0"
+mypy = "^1.14.0"
+hypothesis = "^6.122.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.poetry.scripts]
+local-api-center = "local_api_center.cli:main"
+ask-claude = "local_api_center.cli:ask_claude"
